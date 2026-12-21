@@ -1,4 +1,5 @@
 import {DatabaseSync} from 'node:sqlite'
+import prerender from './prerender.js'
 function register(req,res){
   res.setHeader('Content-Type','application/json')
   function send(status,saved=false){
@@ -25,4 +26,4 @@ function register(req,res){
   })
 }
 function setup(server){server.middlewares.use('/api/register',register)}
-export default {server:{fs:{deny:['*.sqlite*','**/*.sqlite*','.env','.env.*','*.{crt,pem}','**/.git/**']}},plugins:[{name:'reservations',configureServer:setup,configurePreviewServer:setup}]}
+export default {server:{fs:{deny:['*.sqlite*','**/*.sqlite*','.env','.env.*','*.{crt,pem}','**/.git/**']}},plugins:[{name:'reservations',configureServer:setup,configurePreviewServer:setup},prerender()]}

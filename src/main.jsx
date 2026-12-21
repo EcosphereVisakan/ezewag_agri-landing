@@ -83,7 +83,7 @@ function FAQ(){
    </dialog>
  </>
 }
-function App(){
+export function App(){
  const seconds=useWorkshopCountdown()
  const dialog=useRef(null)
  const book=()=>dialog.current.showModal()
@@ -205,5 +205,5 @@ function App(){
  <Registration dialog={dialog}/>
  </>
 }
-createRoot(document.getElementById('root')).render(<App/>)
+if(typeof document!=='undefined')createRoot(document.getElementById('root')).render(<App/>)
 

@@ -3,7 +3,8 @@ import {X,ArrowRight} from 'lucide-react'
 
 const target=Date.parse('2026-12-27T00:00:00+05:30')
 
-const remaining=()=>Math.max(0,Math.ceil((target-Date.now())/1000))
+// No countdown in the prerendered HTML: it would be frozen at build time.
+const remaining=()=>typeof document==='undefined'?0:Math.max(0,Math.ceil((target-Date.now())/1000))
 
 export function useWorkshopCountdown(){
  const [seconds,setSeconds]=useState(remaining)
