@@ -1,6 +1,6 @@
 ﻿import React, {useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {CalendarDays,Clock3,Languages,VideoOff,ArrowUpRight,ArrowRight,X,Ticket} from 'lucide-react'
+import {CalendarDays,Clock3,Languages,VideoOff,ArrowUpRight,ArrowRight,X,Ticket,Globe2,ContactRound,Calculator} from 'lucide-react'
 import '@fontsource-variable/manrope/index.css'
 import './style.css'
 import WorkshopDate,{Digits,useWorkshopCountdown} from './WorkshopDate'
@@ -98,7 +98,7 @@ function App(){
    <div className="intro">
      <div className="eyebrow"><i/> Live Agri Export Workshop</div>
      <h1>Don’t Follow the<br/>Export Crowd.<br/><em>Follow the Profit.</em></h1>
-     <h2>Learn How to Find 50+ Verified International Buyers in 30 Days.</h2>
+     <h2>Learn How to Find 50+ Verified International <em>Agri Product Buyers</em> in 30 Days.</h2>
      <p>Discover the practical strategies to select profitable agri products, identify the right markets, protect your margins and build repeat export orders.</p>
    </div>
    <aside className="offer">
@@ -111,7 +111,7 @@ function App(){
  <div className="reach"><TradeStats/></div>
  </div>
  <section className="wrap audience" aria-labelledby="audience-title">
-   <h2 id="audience-title">You Don’t Need a Farm or Factory to Become an Agri Exporter.</h2>
+   <h2 id="audience-title">Is This Agri-Export Workshop for You?</h2>
    <dl>
      <div><dt>Farmers &amp; FPOs</dt><dd>Sell directly to international buyers.</dd></div>
      <div><dt>Traders &amp; Wholesalers</dt><dd>Reach new markets and improve margins.</dd></div>
@@ -120,9 +120,61 @@ function App(){
      <div><dt>Existing Exporters</dt><dd>Find reliable buyers and secure profitable repeat orders.</dd></div>
    </dl>
  </section>
+ <section className="opportunity" aria-labelledby="opportunity-title">
+   <div className="wrap">
+     <div>
+       <h2 id="opportunity-title">The World Buys Indian Agri Products. <em>Where Does Yours Fit?</em></h2>
+       <p>India exported <strong>US$52.55 billion</strong> in agricultural products in FY 2025–26, up 2.8% from the previous year.</p>
+       <dl>
+         <div><dt>Rice exports</dt><dd>US$11.5 billion</dd></div>
+         <div><dt>Spice exports</dt><dd>US$4.3 billion</dd></div>
+       </dl>
+       <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271100&amp;lang=15&amp;reg=24" target="_blank" rel="noopener noreferrer">Department of Commerce · FY 2025–26 <ArrowUpRight size={15}/></a>
+     </div>
+     <div>
+       <h3>How India Helps Exporters Meet Buyers</h3>
+       <p>APEDA, part of India’s Ministry of Commerce and Industry, brings producers and exporters together with international buyers.</p>
+       <p>In January 2026, its Guwahati event brought 50 farmer producer companies, over 30 exporters and 9 importers together.</p>
+       <a href="https://apeda.gov.in/sites/default/files/press_release/2216372.pdf" target="_blank" rel="noopener noreferrer">Read APEDA’s event report (PDF) <ArrowUpRight size={15}/></a>
+       <p><strong>If a buyer asked for a quote tomorrow, would you know what to charge?</strong></p>
+     </div>
+   </div>
+ </section>
+ <section className="wrap first-step" aria-labelledby="first-step-title">
+   <h2 id="first-step-title">What If Your Next Customer Is Sitting in Another Country?</h2>
+   <p>The products you see every day in your local market could be exactly what international buyers are searching for.</p>
+   <p>You don’t need to own a farm, manufacture a product or have an international business network to explore exporting.</p>
+   <p className="starting-point">Start with one product. One&nbsp;market. One&nbsp;genuine&nbsp;buyer.</p>
+   <p>Learn how to take that first step without committing to a shipment.</p>
+   <button className="cta" onClick={book}>Explore My Export Opportunity for ₹299</button>
+ </section>
+ <section className="why" aria-labelledby="why-title">
+   <div className="wrap">
+     <h2 id="why-title">Why Attend This Workshop?</h2>
+     <p>Learn to answer three questions before you spend money on samples or commit to a price.</p>
+     <ul>
+       <li>
+         <Globe2 aria-hidden="true"/>
+         <h3>Where will my product sell?</h3>
+         <p>Compare demand, quality requirements and shipping costs to decide which market to approach first.</p>
+       </li>
+       <li>
+         <ContactRound aria-hidden="true"/>
+         <h3>Is this buyer serious?</h3>
+         <p>Learn what to verify about a buyer and which questions to ask about quantity, samples and payment terms.</p>
+       </li>
+       <li>
+         <Calculator aria-hidden="true"/>
+         <h3>What will I actually earn?</h3>
+         <p>Work out what’s left from your quote after sourcing, testing, packing and freight.</p>
+       </li>
+     </ul>
+     <button className="cta" onClick={book}>Reserve My Seat — ₹299 <ArrowRight size={20}/></button>
+   </div>
+ </section>
  <section className="curriculum" aria-labelledby="curriculum-title">
    <div className="wrap">
-     <h2 id="curriculum-title">From Identifying Global Demand to Securing <em>Profitable Export Orders.</em></h2>
+     <h2 id="curriculum-title">Strategic Blueprint for Identifying Global Demand to Securing <em>Profitable Export Orders</em></h2>
      <ol>
        <li><h3>Global Demand &amp; Market Selection</h3><p>Identify high-demand agri products and select the right international markets.</p></li>
        <li><h3>Buyer Discovery &amp; Verification</h3><p>Learn how to find, filter and approach genuine international buyers.</p></li>
@@ -154,3 +206,4 @@ function App(){
  </>
 }
 createRoot(document.getElementById('root')).render(<App/>)
+
