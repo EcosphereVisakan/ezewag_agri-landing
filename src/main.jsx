@@ -11,15 +11,18 @@ function ClosingSection({book,seconds}){
  return <section className="closing" aria-labelledby="closing-title">
    <div className="wrap">
      <div className="closing-intro">
-       <h2 id="closing-title">Make 2027 the Year Your Agri Products <em>Go Global.</em></h2>
-       <p>Take your next step towards finding genuine international buyers, entering the right markets and building a profitable agri-export business.</p>
+       <h2 id="closing-title">Start Your <em>30-Day Search</em> for International Buyers.</h2>
+       <p>Learn how to identify genuine buyers, price competitively and protect your export margins.</p>
      </div>
      <div className="closing-card">
-       <h3>Live Agri-Export Strategy Masterclass</h3>
-       <div className="price"><strong>₹299</strong></div>
-       <ul>{details.map(([Icon,title])=><li key={title}><Icon size={19} aria-hidden="true"/>{Icon===Clock3?'2-Hour Live Masterclass':Icon===VideoOff?'Live Session Only — No Recordings':title}</li>)}</ul>
+       <ul>
+         <li><CalendarDays aria-hidden="true"/><time dateTime="2026-12-27">27 December 2026</time></li>
+         <li><Clock3 aria-hidden="true"/>2 Hours Live</li>
+         <li><Languages aria-hidden="true"/>Tamil &amp; English</li>
+       </ul>
+       <p className="session-note">Start time and registration deadline to be confirmed.</p>
        {seconds>0 && <><h4>Until workshop day</h4><Digits seconds={seconds}/></>}
-       <button className="cta" onClick={book}>Reserve Your Seat — ₹299</button>
+       <button className="cta" onClick={book}>Book Your Seat &mdash; <s>&#8377;1,999</s> &#8377;299</button>
      </div>
    </div>
  </section>
@@ -58,30 +61,35 @@ function TradeStats(){
  </ul>
 }
 function FAQ(){
- const panel=useRef(null)
- return <>
-   <button className="faq-button" aria-haspopup="dialog" onClick={()=>panel.current.showModal()}>FAQ</button>
-   <dialog className="faq-panel" ref={panel} aria-labelledby="faq-title">
-     <div className="faq-heading">
-       <h2 id="faq-title">Frequently Asked Questions</h2>
-       <button aria-label="Close FAQ" onClick={()=>panel.current.close()}><X/></button>
-     </div>
-     <dl>
-       <dt>Do I need prior export experience?</dt>
-       <dd>No. This masterclass is suitable for beginners and existing exporters.</dd>
-       <dt>Do I need to own a farm or manufacturing unit?</dt>
-       <dd>No. You can start an agri-export business by sourcing products from reliable suppliers.</dd>
-       <dt>Will I learn how to find international buyers?</dt>
-       <dd>Yes. You will learn strategies to identify, verify and approach potential international buyers.</dd>
-       <dt>Will the session cover pricing and profit margins?</dt>
-       <dd>Yes. You will learn export costing, competitive pricing and margin protection strategies.</dd>
-       <dt>Which language will the masterclass be conducted in?</dt>
-       <dd>Tamil and English.</dd>
-       <dt>Will I receive a recording?</dt>
-       <dd>No. This is an exclusive live masterclass. Recordings will not be provided.</dd>
-     </dl>
-   </dialog>
- </>
+ return <section id="faq" className="faqs" aria-labelledby="faq-title" tabIndex={-1}>
+   <div className="wrap">
+     <h2 id="faq-title">Frequently Asked Questions</h2>
+     <details>
+       <summary>Do I need prior export experience?</summary>
+       <p>No. This masterclass is suitable for beginners and existing exporters.</p>
+     </details>
+     <details>
+       <summary>Do I need to own a farm or manufacturing unit?</summary>
+       <p>No. You can start an agri-export business by sourcing products from reliable suppliers.</p>
+     </details>
+     <details>
+       <summary>Will I learn how to find international buyers?</summary>
+       <p>Yes. You will learn strategies to identify, verify and approach potential international buyers.</p>
+     </details>
+     <details>
+       <summary>Will the session cover pricing and profit margins?</summary>
+       <p>Yes. You will learn export costing, competitive pricing and margin protection strategies.</p>
+     </details>
+     <details>
+       <summary>Which language will the masterclass be conducted in?</summary>
+       <p>Tamil and English.</p>
+     </details>
+     <details>
+       <summary>Will I receive a recording?</summary>
+       <p>No. This is an exclusive live masterclass. Recordings will not be provided.</p>
+     </details>
+   </div>
+ </section>
 }
 export function App(){
  const seconds=useWorkshopCountdown()
@@ -91,7 +99,7 @@ export function App(){
  <div className="scene" id="overview">
  <header><div className="wrap bar">
    <a href="#overview" aria-label="Ezewag home"><img src="/logo.webp" alt="Ezewag"/></a>
-   <FAQ/>
+   <a className="faq-button" href="#faq">FAQ</a>
    <button className="reserve" onClick={book}>Reserve a Seat <ArrowUpRight size={19}/></button>
  </div></header>
  <main className="wrap hero">
@@ -122,54 +130,56 @@ export function App(){
  </section>
  <section className="opportunity" aria-labelledby="opportunity-title">
    <div className="wrap">
-     <div>
-       <h2 id="opportunity-title">The World Buys Indian Agri Products. <em>Where Does Yours Fit?</em></h2>
-       <p>India exported <strong>US$52.55 billion</strong> in agricultural products in FY 2025–26, up 2.8% from the previous year.</p>
-       <dl>
-         <div><dt>Rice exports</dt><dd>US$11.5 billion</dd></div>
-         <div><dt>Spice exports</dt><dd>US$4.3 billion</dd></div>
-       </dl>
-       <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271100&amp;lang=15&amp;reg=24" target="_blank" rel="noopener noreferrer">Department of Commerce · FY 2025–26 <ArrowUpRight size={15}/></a>
-     </div>
-     <div>
-       <h3>How India Helps Exporters Meet Buyers</h3>
-       <p>APEDA, part of India’s Ministry of Commerce and Industry, brings producers and exporters together with international buyers.</p>
-       <p>In January 2026, its Guwahati event brought 50 farmer producer companies, over 30 exporters and 9 importers together.</p>
-       <a href="https://apeda.gov.in/sites/default/files/press_release/2216372.pdf" target="_blank" rel="noopener noreferrer">Read APEDA’s event report (PDF) <ArrowUpRight size={15}/></a>
-       <p><strong>If a buyer asked for a quote tomorrow, would you know what to charge?</strong></p>
-     </div>
+     <h2 id="opportunity-title">Your Agri Product May Already Have Buyers <em>Beyond India.</em></h2>
+     <p>International buyers are sourcing Indian agricultural products every day — from grains and spices to fruits, vegetables and processed foods.</p>
+     <dl aria-label="India’s exports in US dollars, FY 2025–26">
+       <div className="agri-total"><dt>Indian Agricultural Exports</dt><dd>$52.55B</dd></div>
+       <div className="agri-rice"><dt>Rice Exports</dt><dd>$11.5B</dd></div>
+       <div className="agri-spices"><dt>Spice Exports</dt><dd>$4.3B</dd></div>
+     </dl>
+     <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2271100&amp;lang=15&amp;reg=24" target="_blank" rel="noopener noreferrer">Department of Commerce · FY 2025–26 · USD <ArrowUpRight size={15}/></a>
+     <p className="market-question"><strong>The opportunity exists. Do you know which country needs your product, who buys it and what price they are willing to pay?</strong></p>
+     <p>This masterclass teaches you how to identify those opportunities.</p>
    </div>
  </section>
  <section className="wrap first-step" aria-labelledby="first-step-title">
-   <h2 id="first-step-title">What If Your Next Customer Is Sitting in Another Country?</h2>
-   <p>The products you see every day in your local market could be exactly what international buyers are searching for.</p>
-   <p>You don’t need to own a farm, manufacture a product or have an international business network to explore exporting.</p>
-   <p className="starting-point">Start with one product. One&nbsp;market. One&nbsp;genuine&nbsp;buyer.</p>
-   <p>Learn how to take that first step without committing to a shipment.</p>
-   <button className="cta" onClick={book}>Explore My Export Opportunity for ₹299</button>
+   <div>
+     <h2 id="first-step-title">Having an Agri Product Is Not Enough to Win Export Orders.</h2>
+     <p>International buyers look beyond your product. They evaluate your quality, pricing, compliance, supply reliability and delivery capability before placing an order.</p>
+   </div>
+   <dl>
+     <div><dt>Right Market</dt><dd>Where your product has genuine demand.</dd></div>
+     <div><dt>Right Buyer</dt><dd>Who has the potential to place repeat orders.</dd></div>
+     <div><dt>Right Price</dt><dd>What makes your offer competitive and profitable.</dd></div>
+     <div><dt>Export Readiness</dt><dd>What makes buyers confident in your business.</dd></div>
+   </dl>
+   <div className="first-step-action">
+     <strong>Knowing what buyers expect is the first step towards becoming their preferred supplier.</strong>
+     <button className="cta" onClick={book}>Book Your Seat — <s>₹1,999</s> ₹299</button>
+   </div>
  </section>
  <section className="why" aria-labelledby="why-title">
    <div className="wrap">
-     <h2 id="why-title">Why Attend This Workshop?</h2>
-     <p>Learn to answer three questions before you spend money on samples or commit to a price.</p>
-     <ul>
+     <h2 id="why-title">Before You Quote a Price or Send a Sample, Know What Matters.</h2>
+     <p>In just two hours, learn how to make three critical export decisions.</p>
+       <ol>
        <li>
-         <Globe2 aria-hidden="true"/>
-         <h3>Where will my product sell?</h3>
-         <p>Compare demand, quality requirements and shipping costs to decide which market to approach first.</p>
+           <span className="decision" aria-hidden="true"><Globe2/></span>
+         <h3>Where Will My Product Sell?</h3>
+         <p>Identify markets with genuine demand and better profit potential.</p>
        </li>
        <li>
-         <ContactRound aria-hidden="true"/>
-         <h3>Is this buyer serious?</h3>
-         <p>Learn what to verify about a buyer and which questions to ask about quantity, samples and payment terms.</p>
+           <span className="decision" aria-hidden="true"><ContactRound/></span>
+         <h3>Is This Buyer Worth Pursuing?</h3>
+         <p>Verify buyer credibility before investing your time and money.</p>
        </li>
        <li>
-         <Calculator aria-hidden="true"/>
-         <h3>What will I actually earn?</h3>
-         <p>Work out what’s left from your quote after sourcing, testing, packing and freight.</p>
+           <span className="decision" aria-hidden="true"><Calculator/></span>
+         <h3>What Will I Actually Earn?</h3>
+         <p>Calculate your real profit after sourcing, testing, packaging and shipping costs.</p>
        </li>
-     </ul>
-     <button className="cta" onClick={book}>Reserve My Seat — ₹299 <ArrowRight size={20}/></button>
+       </ol>
+     <button className="cta" onClick={book}>Book Your Seat — <s>₹1,999</s> ₹299</button>
    </div>
  </section>
  <section className="curriculum" aria-labelledby="curriculum-title">
@@ -201,6 +211,7 @@ export function App(){
      <button className="cta" onClick={book}>Book Your Seat — <s>₹1,999</s> ₹299</button>
    </div>
  </section>
+ <FAQ/>
  <ClosingSection seconds={seconds} book={book}/>
  <Registration dialog={dialog}/>
  </>
