@@ -98,7 +98,6 @@ export function App(){
  return <>
  <div className="scene" id="overview">
  <header><div className="wrap bar">
-   <a href="#overview" aria-label="Ezewag home"><img src="/logo.webp" alt="Ezewag"/></a>
    <a className="faq-button" href="#faq">FAQ</a>
    <button className="reserve" onClick={book}>Reserve a Seat <ArrowUpRight size={19}/></button>
  </div></header>
