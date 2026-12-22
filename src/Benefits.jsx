@@ -1,3 +1,4 @@
+import RegistrationCTA from './RegistrationCTA'
 import React from 'react'
 import {CircleCheck,ArrowRight} from 'lucide-react'
 import {session} from './workshop'
@@ -19,9 +20,11 @@ function Banner({id,kind,title,text,note,art,children}){
  </aside>
 }
 
+const BookButton=({book})=><RegistrationCTA onClick={book}>Book Your Seat — ₹299 <ArrowRight size={20}/></RegistrationCTA>
+
 const lines=n=>Array.from({length:n},(_,i)=><span key={i}/>)
 
-export function MarketBenefit(){
+export function MarketBenefit({book}){
  return <Banner id="benefit-market" kind="market"
   title="Discover Which Countries Are Buying Your Agri Products."
   text="Get the Top Importing Countries List with Trade Values."
@@ -47,10 +50,12 @@ export function MarketBenefit(){
     </svg>
     <div className="cover-rows">{lines(3)}</div>
    </div>
-  </div>}/>
+  </div>}>
+  <BookButton book={book}/>
+ </Banner>
 }
 
-export function DocsBenefit(){
+export function DocsBenefit({book}){
  return <Banner id="benefit-docs" kind="docs"
   title="Know What Documents You Need Before You Ship."
   text="Get the Export Documentation & Compliance Blueprint."
@@ -65,7 +70,9 @@ export function DocsBenefit(){
      <ul>{[1,2,3,4].map(i=><li key={i}><svg viewBox="0 0 12 12"><rect x=".75" y=".75" width="10.5" height="10.5" rx="2.5"/><path d="M3.4 6.2l1.8 1.8 3.6-4"/></svg><span/></li>)}</ul>
     </div>
    </div>
-  </div>}/>
+  </div>}>
+  <BookButton book={book}/>
+ </Banner>
 }
 
 export function RoadmapBenefit({book}){
@@ -88,6 +95,6 @@ export function RoadmapBenefit({book}){
     </svg>
    </div>
   </div>}>
-  <button className="cta" onClick={book}>Book Your Seat — ₹299 <ArrowRight size={20}/></button>
+  <BookButton book={book}/>
  </Banner>
 }

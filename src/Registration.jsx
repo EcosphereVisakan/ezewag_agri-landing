@@ -1,3 +1,4 @@
+import RegistrationCTA from './RegistrationCTA'
 import React,{useEffect,useState,useRef} from 'react'
 import {X} from 'lucide-react'
 import {session,end,time} from './workshop'
@@ -11,7 +12,7 @@ export function Sticky({open,book}){
   observer.observe(document.querySelector('.offer .cta'))
   return ()=>observer.disconnect()
  },[])
- return past&&!open?<footer><Price/><button className="cta" onClick={book}>Book My Seat</button></footer>:null
+ return past&&!open?<footer><Price/><RegistrationCTA onClick={book}>Book My Seat</RegistrationCTA></footer>:null
 }
 async function api(path,data){
  const r=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)}:{cache:'no-store'})
@@ -100,7 +101,7 @@ export function Registration({dialog,open,onClose}){
  {config?.pay?<p>Total payable <b>₹299</b></p>:config?.offline?<p role="alert">Registration is temporarily unavailable.</p>:config&&<p>Online payment isn’t open yet. This saves a request only.</p>}
  <div className="policies">{Object.entries(session.policies).map(([key,url])=>url&&<a key={key} href={url} target="_blank" rel="noopener noreferrer">{key}</a>)}</div>
  {error&&<p role="alert">{error}</p>}
- <button className="cta" disabled={!config||config.offline||busy}>{busy?'Please wait…':proof.current?'Check payment status':!config?'Loading…':config.pay?'Pay ₹299':'Request my seat'}</button>
+ <RegistrationCTA disabled={!config||config.offline||busy}>{busy?'Please wait…':proof.current?'Check payment status':!config?'Loading…':config.pay?'Pay ₹299':'Request my seat'}</RegistrationCTA>
  </form>}
  </dialog>
 }

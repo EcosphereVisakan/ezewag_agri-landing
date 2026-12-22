@@ -1,4 +1,4 @@
-﻿import React,{useRef,useState,useEffect} from 'react'
+import React,{useRef,useState,useEffect} from 'react'
 import {ArrowLeft,ArrowRight,FileText,FileSpreadsheet} from 'lucide-react'
 import {session,resources,end} from './workshop'
 
@@ -52,6 +52,7 @@ export function Stories(){
 }
 export function FAQ(){
  const questions=[
+ ['Is this a training program or a sales pitch?','This is a dedicated two-hour practical agri-export training program. No upselling, no hidden charges and no pressure to purchase additional courses or services. Your ₹299 covers the entire live training session.'],
  ['Do I need prior export experience?','No. Beginners and existing exporters can both follow the session.'],
  ['Do I need to own a farm or manufacturing unit?','No. You can source products from reliable suppliers.'],
  ['Can I start exporting without my own product?','Yes. Start by comparing demand across markets, then check whether suppliers can meet buyer specifications.'],

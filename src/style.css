@@ -1,4 +1,4 @@
-﻿:root{
+:root{
  --teal:#013230;
  --orange:#ff6a1f;
  --cream:#f3ebdd;
@@ -184,6 +184,9 @@ input{background:white;display:block;padding:12px;border:1px solid #01323066;bor
 .reach li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:0 5px;font-size:clamp(11px,3vw,15px);line-height:1.4;text-wrap:balance}
 .reach li+li{border-left:1px solid var(--rule)}
 .reach strong{font-size:clamp(26px,3.2vw,40px);line-height:1.1;color:var(--teal);letter-spacing:-.05em}
+.customer-trust{display:flex;align-items:center;justify-content:center;gap:8px;border-top:1px solid var(--rule);padding:14px 0;font-size:clamp(13px,1.3vw,17px);font-weight:550;text-align:center;text-wrap:balance}
+.customer-trust b{font-weight:800;white-space:nowrap}
+.customer-trust svg{flex:none}
 @media(min-width:900px){
  .reach li{flex-direction:row;text-align:left;justify-content:center;gap:18px;padding:0 3vw}
  .reach ul{padding:26px 0}
@@ -255,8 +258,9 @@ input{background:white;display:block;padding:12px;border:1px solid #01323066;bor
 .faqs p{color:var(--muted);margin:0 26px 18px 0}
 .closing h2 em{white-space:nowrap}
 .byline{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:13px;line-height:1.45}
-.byline strong{display:block;font-size:16px}
-.byline img{border-radius:50%;border:2px solid var(--cream)}
+.byline strong{display:block;font-size:17px}
+.byline span span{display:block;text-wrap:balance}
+.byline img{flex:none;border-radius:50%;border:2px solid var(--cream)}
 .offer small{display:block;text-align:center;margin-top:12px;color:var(--muted);font-size:12px;line-height:1.5;text-wrap:balance}
 .offer li svg{flex:none}
 .reserve{min-height:44px}
@@ -292,7 +296,9 @@ button:disabled{opacity:.65;cursor:wait}
 .consent button{text-decoration:underline}
 @media(max-width:849px){
  .hero{padding-top:26px}
- .byline{width:fit-content;background:#013230df;border-radius:42px;padding:4px 12px 4px 4px;margin-top:14px;font-size:12px}
+ .byline{width:fit-content;background:#013230df;border-radius:8px;padding:10px;margin-top:14px;font-size:13px;gap:10px}
+ .byline img{width:54px;height:54px}
+ .byline strong{font-size:16px}
  .offer{margin-top:72px;padding:18px}
  .offer ul{gap:10px;padding:14px 0}
  .offer li{font-size:14px;gap:8px}
@@ -303,9 +309,9 @@ button:disabled{opacity:.65;cursor:wait}
  footer .price strong{font-size:26px}
  footer .price span{display:none}
  footer .cta{background:var(--orange);color:var(--teal);width:54%;min-height:48px}
- .closing{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
- html{scroll-padding-bottom:84px}
- .consent{padding-bottom:90px}
+ .closing{padding-bottom:calc(142px + env(safe-area-inset-bottom))}
+ html{scroll-padding-bottom:134px}
+ .consent{padding-bottom:134px}
 }
 @media(max-width:849px){
  .consent{padding-bottom:8px}
@@ -314,13 +320,12 @@ button:disabled{opacity:.65;cursor:wait}
  .offer .price{grid-area:1/2;border:none;padding:0;gap:6px}
  .offer .price strong{font-size:26px}
  .offer .price:has(s){grid-area:auto;grid-column:1/-1;padding:8px 0}
- .offer ul,.offer .cta,.offer small{grid-column:1/-1}
+ .offer ul,.offer .registration-action,.offer small{grid-column:1/-1}
  .offer ul{border-top:1px solid var(--rule);margin-top:10px}
  .hero{padding-top:18px}
  .intro h1{margin:14px 0 16px}
- .byline{border-radius:8px;background:#013230b8}
+ .intro:before{top:-18px}
 }
-@media(max-width:849px){.intro:before{top:-18px}.byline span{max-width:235px}}
 
 /* Exclusive workshop benefit banners */
 .benefit{padding:clamp(28px,4vw,52px) 0 0}
@@ -373,6 +378,15 @@ button:disabled{opacity:.65;cursor:wait}
 .benefit-roadmap .book:before{box-shadow:1.2em 1.5em 2em #00000066}
 .benefit-roadmap .cover{background:var(--cream);color:var(--teal);box-shadow:inset .45em 0 0 #01323026}
 
+.benefit-market .cta,.benefit-docs .cta{max-width:320px;margin-top:18px}
+/* Banners 01 and 02: button beside the included note on wide screens, to keep them slim */
+@media(min-width:1000px){
+ .benefit-market .benefit-copy,.benefit-docs .benefit-copy{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}
+ .benefit-market .benefit-copy>:not(.benefit-note):not(.registration-action),.benefit-docs .benefit-copy>:not(.benefit-note):not(.registration-action){grid-column:1/-1}
+ .benefit-market .benefit-text,.benefit-docs .benefit-text{padding-bottom:14px;border-bottom:1px solid var(--rule)}
+ .benefit-market .benefit-note,.benefit-docs .benefit-note{border:0;padding-top:0;margin-top:14px}
+ .benefit-market .cta,.benefit-docs .cta{width:auto;min-height:46px;margin-top:14px;padding:0 20px;font-size:15px;white-space:nowrap}
+}
 @media(max-width:699px){
  .benefit .wrap,.benefit-docs .wrap{grid-template-columns:1fr auto;grid-template-areas:"label label" "title art" "text text" "note note" "cta cta";column-gap:14px;align-items:start}
  .benefit-copy{display:contents}
@@ -381,8 +395,45 @@ button:disabled{opacity:.65;cursor:wait}
  .benefit-roadmap h2{font-size:clamp(20px,5.8vw,25px)}
  .benefit-text{grid-area:text}
  .benefit-note{grid-area:note}
- .benefit-roadmap .cta{grid-area:cta;max-width:none}
+ .benefit .registration-action{grid-area:cta;max-width:none}
+ .benefit .cta{max-width:none;margin-top:16px}
  .benefit-art{grid-area:art;font-size:8.6px;min-height:0;align-self:center}
  .benefit-roadmap .benefit-art{font-size:9.4px}
  .docs{width:12.6em}
+}
+
+/* Keep each reassurance together when the line wraps. */
+.training-trust{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 4px;margin-top:8px;text-align:center;color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.45}
+.training-trust>span{white-space:nowrap}
+.training-trust svg{vertical-align:-2px;color:#23764e}
+.curriculum,.closing,.benefit-roadmap{--trust-ink:#e0ece4}
+:is(.curriculum,.closing,.benefit-roadmap) .training-trust{color:var(--trust-ink)}
+:is(.curriculum,.closing,.benefit-roadmap) .training-trust svg{color:#85d6a8}
+.speaker-footer .registration-action,.first-step .registration-action{width:100%;max-width:355px}
+.benefit .registration-action{max-width:320px}
+@media(min-width:1000px){
+ .benefit-market .registration-action,.benefit-docs .registration-action{width:clamp(235px,22vw,310px)}
+ .benefit-market .cta,.benefit-docs .cta{width:100%}
+}
+.bar{height:auto;padding-block:10px}
+.bar .reserve{margin:auto}
+@media(max-width:1100px){
+ .bar{flex-wrap:wrap;row-gap:0}
+ .bar .registration-action{display:contents}
+ .bar .reserve{margin:0}
+ .bar .training-trust{flex-basis:100%}
+}
+@media(max-width:849px){
+ footer{flex-wrap:wrap}
+ footer .registration-action{display:contents}
+ footer .training-trust{flex-basis:100%}
+}
+/* Keep separators between phrases on the same line. */
+.training-trust{container-type:inline-size}
+@media(min-width:1101px){.bar .registration-action{width:380px}}
+@container (max-width:366px){
+ .training-trust>span:last-child>span{display:none}
+}
+@container (max-width:214px){
+ .training-trust>span>span{display:none}
 }

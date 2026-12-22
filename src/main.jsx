@@ -1,6 +1,7 @@
-﻿import React, {useRef,useState} from 'react'
+import RegistrationCTA from './RegistrationCTA'
+import React, {useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {CalendarDays,Clock3,Languages,VideoOff,ArrowUpRight,ArrowRight,Sprout,Globe2,ContactRound,Calculator} from 'lucide-react'
+import {CalendarDays,Clock3,Languages,VideoOff,ArrowUpRight,ArrowRight,Sprout,Globe2,ContactRound,Calculator,Users} from 'lucide-react'
 import '@fontsource-variable/manrope/index.css'
 import './style.css'
 import {session,time,resources,end} from './workshop'
@@ -23,7 +24,7 @@ function ClosingSection({book}){
  {!!resources.length&&<p>Included · {resources.map(r=>r.name).join(' · ')}</p>}
  </div>
  <div className="closing-card"><Details/><Price/><Timer/>
- <button className="cta" onClick={book}>Book My Seat — ₹299 <ArrowRight/></button>
+ <RegistrationCTA onClick={book}>Book My Seat — ₹299 <ArrowRight/></RegistrationCTA>
  </div></div></section>
 }
 function TradeStats(){
@@ -54,7 +55,7 @@ export function App(){
      <a href="#trainer">Trainer</a>
      <a className="faq-button" href="#faq">FAQ</a>
    </nav>
-   <button className="reserve" onClick={book}>Reserve a Seat <ArrowUpRight size={19}/></button>
+   <RegistrationCTA className="reserve" onClick={book}>Reserve a Seat <ArrowUpRight size={19}/></RegistrationCTA>
  </div></header>
  <main className="wrap hero">
    <div className="intro">
@@ -62,17 +63,28 @@ export function App(){
      <h1>Don’t Follow the<br/>Export Crowd.<br/><em>Follow the Profit.</em></h1>
      <h2>{session.targetEvidence?<>Learn How to Find 50+ Verified International <em>Agri Product Buyers</em> in 30 Days.</>:<>Learn How to Find and Verify International <em>Agri Product Buyers</em> with a 30-Day Plan.</>}</h2>
      <p>Discover the practical strategies to select profitable agri products, identify the right markets, protect your margins and build repeat export orders.</p>
-     <a className="byline" href="#trainer"><img src="/founder-120.webp" alt="" width="52" height="52"/><span><strong>Dr. A. S. Ramanan</strong>Founder &amp; CEO · Ezewag Overseas Private Limited</span></a>
+     <a className="byline" href="#trainer">
+       <img src="/founder-120.webp" alt="" width="72" height="72"/>
+       <span>
+         <strong>Dr. A. S. Ramanan</strong>
+         <span>International Trade Strategist &amp; Export Mentor</span>
+         <span>16+ Years of Business &amp; Trade Experience</span>
+         <span>Founder &amp; CEO — Ezewag Overseas Private Limited</span>
+       </span>
+     </a>
    </div>
    <aside className="offer">
      <h2>Session Details</h2>
      <Details/>
      <Price/>
-     <button className="cta" onClick={book}>Book My Seat — ₹299 <ArrowRight size={21}/></button>
+     <RegistrationCTA onClick={book}>Book My Seat — ₹299 <ArrowRight size={21}/></RegistrationCTA>
      <small>Learn the process. Buyers and orders aren’t guaranteed.</small>
    </aside>
  </main>
- <div className="reach"><TradeStats/></div>
+ <div className="reach">
+   <TradeStats/>
+   <p className="wrap customer-trust"><Users aria-hidden="true" size={20}/><span>Trusted by <b>500+ Customers</b> and Counting</span></p>
+ </div>
  </div>
  <section id="audience" className="wrap audience" aria-labelledby="audience-title">
    <h2 id="audience-title">Is This Agri-Export Workshop for You?</h2>
@@ -98,7 +110,7 @@ export function App(){
      <p>This masterclass teaches you how to identify those opportunities.</p>
    </div>
  </section>
- <MarketBenefit/>
+ <MarketBenefit book={book}/>
  <section className="wrap first-step" aria-labelledby="first-step-title">
    <div>
      <h2 id="first-step-title">Having an Agri Product Is Not Enough to Win Export Orders.</h2>
@@ -112,7 +124,7 @@ export function App(){
    </dl>
    <div className="first-step-action">
      <strong>Knowing what buyers expect is the first step towards becoming their preferred supplier.</strong>
-     <button className="cta" onClick={book}>Book Your Seat — ₹299</button>
+     <RegistrationCTA onClick={book}>Book Your Seat — ₹299</RegistrationCTA>
    </div>
  </section>
  <section className="why" aria-labelledby="why-title">
@@ -136,7 +148,7 @@ export function App(){
          <p>Calculate your real profit after sourcing, testing, packaging and shipping costs.</p>
        </li>
        </ol>
-     <button className="cta" onClick={book}>Book Your Seat — ₹299</button>
+     <RegistrationCTA onClick={book}>Book Your Seat — ₹299</RegistrationCTA>
    </div>
  </section>
  <section id="curriculum" className="curriculum" aria-labelledby="curriculum-title">
@@ -149,10 +161,10 @@ export function App(){
        <li><h3>Documentation, Compliance &amp; Lab Testing</h3><p>Understand country-specific requirements, quality standards and how to minimise shipment rejection risks.</p></li>
        <li><h3>Shipment, Payment &amp; Repeat Orders</h3><p>Understand shipment execution, secure payments and build long-term buyer relationships.</p></li>
      </ol>
-     <button className="cta" onClick={book}>Book Your Seat — ₹299</button>
+     <RegistrationCTA onClick={book}>Book Your Seat — ₹299</RegistrationCTA>
    </div>
  </section>
- <DocsBenefit/>
+ <DocsBenefit book={book}/>
  <TakeHome/>
  <section id="trainer" className="wrap speaker" aria-labelledby="speaker-title">
    <div className="speaker-bio">
@@ -168,7 +180,7 @@ export function App(){
    <Gallery/>
    <div className="speaker-footer">
      <p><strong>Ezewag Overseas Private Limited</strong>India’s Gateway to Global Trade.</p>
-     <button className="cta" onClick={book}>Book Your Seat — ₹299</button>
+     <RegistrationCTA onClick={book}>Book Your Seat — ₹299</RegistrationCTA>
    </div>
  </section>
  <Stories/>
