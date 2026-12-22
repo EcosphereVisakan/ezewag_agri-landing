@@ -1,0 +1,21 @@
+﻿# Ezewag Agri Export Workshop
+
+Use Node 24 with npm. Run `npm ci`, `npm test`, `npm run build`, then `npm start`. The default server is http://127.0.0.1:4180/. Vite dev and preview use preview.sqlite and deliberately accept requests only. Tests use an in-memory database and mocked providers.
+
+## Before going live
+
+1. Set confirmed details in [src/workshop.js](src/workshop.js). Use ISO datetimes with the explicit +05:30 offset for both start and deadline. Start must be on 27 December 2026. The deadline must be no later than the start. Leave deadline blank until confirmed. Add platform and all three HTTPS policy links. Confirm trainer credentials and company metrics. Only add public evidence URLs for the 50+ target and ₹1,999 regular price after approval.
+2. Copy .env.example to a private .env on the server or inject environment variables. Only VITE_ identifiers are public. Keep all other values out of src and public. Rebuild after public changes. Restart after server changes.
+3. Serve server.js behind HTTPS, proxying the entire origin including /api. Static hosting alone cannot save requests or verify payments. Set TRUST_PROXY=1 only behind a trusted proxy that overwrites X-Real-IP. Apply upstream rate limits and body size limits. Use one process and a persistent DB_PATH outside the served directory with restrictive access, encrypted storage, backups and an approved retention schedule. Preserve requests.sqlite. Legacy requests remain in requests and new entries use workshop. Review records with no payment as unconfirmed. Retry from the same browser with cookies enabled. Manually reconcile duplicate contacts and lost cookies after checking Razorpay and verifying ownership.
+4. Configure [Razorpay Standard Checkout](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/) for automatic capture in test mode first. Set both keys and an independent [webhook signing secret](https://razorpay.com/docs/webhooks/validate-test/). Subscribe payment.captured to https://agri.ezewag.in/api/webhook. Use separate test and live databases. Both webhook and checkout confirmation check the captured INR amount against ₹299 and the stored order. Monitor rejected callbacks, outstanding orders and gateway reconciliation. A deadline blocks new orders. Already-issued payments can still settle.
+5. Supply JOIN_URL, verified Resend EMAIL_FROM and RESEND_API_KEY. For optional WhatsApp, set GRAPH_VERSION, WA_TOKEN, WA_PHONE_ID, WA_LANGUAGE and an approved WA_TEMPLATE with one body parameter for the joining URL. The template should confirm registration. Verify provider delivery and monitor the jobs table for retries. Provider acceptance does not establish inbox delivery.
+6. Set VITE_GA4_ID and/or VITE_META_PIXEL_ID to enable opt-in measurement. Match the build-time Pixel ID in the server environment. Set META_TOKEN and GRAPH_VERSION for server-side Purchase. Verify events in test tools including one Purchase per order across browser and server. Test campaign URLs in the Instagram and Facebook in-app browsers. Review consent disclosures and the provider configuration before enabling.
+7. Verify /api/status, a full test checkout, duplicate delivery, email, WhatsApp and joining access before switching to live keys. Missing payment prerequisites keep checkout in request mode. No automated messages are sent for requests. Do not run ads until confirmed.
+
+## Approved content
+
+All optional arrays start empty. Only approved records should be placed in public configuration. Keep private supporting records separately.
+
+- downloads uses five ordered slots matching the resource titles. Use null for missing slots. Each published slot needs approved set to true, a public preview image path in preview and the corresponding RESOURCE_1 through RESOURCE_5 HTTPS download link in server settings. Delivery is by email. Use access-controlled links for restricted material.
+- photos takes approved, src and caption for genuine trade photographs.
+- cases takes approved, type (consulting or workshop), name, product, country, challenge, support and outcome. Supply video and captions together for a video testimonial. Obtain written permission and validate each result before publication. Only the first three complete approved entries appear.

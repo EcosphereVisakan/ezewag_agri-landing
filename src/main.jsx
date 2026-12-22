@@ -1,57 +1,29 @@
 ﻿import React, {useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {CalendarDays,Clock3,Languages,VideoOff,ArrowUpRight,ArrowRight,X,Ticket,Globe2,ContactRound,Calculator} from 'lucide-react'
+import {CalendarDays,Clock3,Languages,VideoOff,ArrowUpRight,ArrowRight,Sprout,Globe2,ContactRound,Calculator} from 'lucide-react'
 import '@fontsource-variable/manrope/index.css'
 import './style.css'
-import WorkshopDate,{Digits,useWorkshopCountdown} from './WorkshopDate'
+import {session,time,resources,end} from './workshop'
+import {Price,Timer,TakeHome,Gallery,Stories,FAQ} from './Sections'
+import {Registration,Sticky} from './Registration'
+import {Consent,track} from './tracking'
 
-
-const details=[[CalendarDays,'27 December 2026'],[Clock3,'2-Hour Live Session'],[Languages,'Tamil & English'],[VideoOff,'No Recordings']]
-function ClosingSection({book,seconds}){
- return <section className="closing" aria-labelledby="closing-title">
-   <div className="wrap">
-     <div className="closing-intro">
-       <h2 id="closing-title">Start Your <em>30-Day Search</em> for International Buyers.</h2>
-       <p>Learn how to identify genuine buyers, price competitively and protect your export margins.</p>
-     </div>
-     <div className="closing-card">
-       <ul>
-         <li><CalendarDays aria-hidden="true"/><time dateTime="2026-12-27">27 December 2026</time></li>
-         <li><Clock3 aria-hidden="true"/>2 Hours Live</li>
-         <li><Languages aria-hidden="true"/>Tamil &amp; English</li>
-       </ul>
-       <p className="session-note">Start time and registration deadline to be confirmed.</p>
-       {seconds>0 && <><h4>Until workshop day</h4><Digits seconds={seconds}/></>}
-       <button className="cta" onClick={book}>Book Your Seat &mdash; <s>&#8377;1,999</s> &#8377;299</button>
-     </div>
-   </div>
- </section>
+const details=[[CalendarDays,'27 December 2026'],[Clock3,time+' · 2 Hours Live'],[Languages,'Tamil & English'],[VideoOff,'No Recordings']]
+if(session.platform)details.splice(2,0,[Globe2,session.platform])
+function Details(){
+ return <ul>{details.map(([Icon,title])=><li key={title}><Icon size={21} aria-hidden="true"/>{title}</li>)}</ul>
 }
-function Registration({dialog}){
- const [status,set]=useState('')
- async function submit(event){
-   event.preventDefault()
-   const data=Object.fromEntries(new FormData(event.currentTarget))
-   set('sending')
-   try{
-     const response=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
-     if(!response.ok || !(await response.json()).saved) throw Error()
-     set('saved')
-   }catch{set('error')}
- }
- return <dialog ref={dialog} aria-labelledby="formTitle">
-   <button aria-label="Close" className="close" onClick={()=>dialog.current.close()}><X/></button>
-   <h2 id="formTitle">Reserve your seat</h2>
-   <p>27 December 2026 · ₹299</p>
-   {status==='saved'?<p role="status">Your request has been saved. Your seat is pending confirmation.</p>:
-   <form onSubmit={submit}>
-     <label>Full name<input name="name" autoComplete="name" required maxLength="100" pattern=".*\S.*"/></label>
-     <label>Email address<input name="email" type="email" autoComplete="email" required maxLength="254"/></label>
-     <p>This is a seat request. No payment will be taken here.</p>
-     {status==='error'&&<p role="alert">Couldn’t save your request. Please check your details and try again.</p>}
-     <button className="cta" disabled={status==='sending'}>{status==='sending'?'Saving…':'Request my seat'} <ArrowRight/></button>
-   </form>}
- </dialog>
+function ClosingSection({book}){
+ return <section className="closing" aria-labelledby="closing-title">
+ <div className="wrap">
+ <div className="closing-intro">
+ <h2 id="closing-title">Start Your <em>30-Day Search</em> for International Buyers.</h2>
+ <p>Learn how to identify genuine buyers, price competitively and protect your export margins.</p>
+ {!!resources.length&&<p>Included · {resources.map(r=>r.name).join(' · ')}</p>}
+ </div>
+ <div className="closing-card"><Details/><Price/><Timer/>
+ <button className="cta" onClick={book}>Book My Seat — ₹299 <ArrowRight/></button>
+ </div></div></section>
 }
 function TradeStats(){
  return <ul className="wrap">
@@ -60,64 +32,48 @@ function TradeStats(){
    <li><strong>52+</strong> Countries of Market &amp; Buyer Reach</li>
  </ul>
 }
-function FAQ(){
- return <section id="faq" className="faqs" aria-labelledby="faq-title" tabIndex={-1}>
-   <div className="wrap">
-     <h2 id="faq-title">Frequently Asked Questions</h2>
-     <details>
-       <summary>Do I need prior export experience?</summary>
-       <p>No. This masterclass is suitable for beginners and existing exporters.</p>
-     </details>
-     <details>
-       <summary>Do I need to own a farm or manufacturing unit?</summary>
-       <p>No. You can start an agri-export business by sourcing products from reliable suppliers.</p>
-     </details>
-     <details>
-       <summary>Will I learn how to find international buyers?</summary>
-       <p>Yes. You will learn strategies to identify, verify and approach potential international buyers.</p>
-     </details>
-     <details>
-       <summary>Will the session cover pricing and profit margins?</summary>
-       <p>Yes. You will learn export costing, competitive pricing and margin protection strategies.</p>
-     </details>
-     <details>
-       <summary>Which language will the masterclass be conducted in?</summary>
-       <p>Tamil and English.</p>
-     </details>
-     <details>
-       <summary>Will I receive a recording?</summary>
-       <p>No. This is an exclusive live masterclass. Recordings will not be provided.</p>
-     </details>
-   </div>
- </section>
-}
 export function App(){
- const seconds=useWorkshopCountdown()
  const dialog=useRef(null)
- const book=()=>dialog.current.showModal()
+ const [open,setOpen]=useState(false)
+ const book=e=>{
+   if(end&&Date.now()>=end){document.querySelector('.closing').scrollIntoView();return}
+   track('RegistrationCTAClick',{placement:e.currentTarget.closest('section,aside,header,footer')?.className||'header'})
+   setOpen(true)
+   dialog.current.showModal()
+   track('RegistrationFormOpen')
+ }
  return <>
+ <Consent/>
  <div className="scene" id="overview">
  <header><div className="wrap bar">
-   <a className="faq-button" href="#faq">FAQ</a>
+   <a className="workshop-name" href="#overview"><Sprout aria-hidden="true" size={25}/>Agri Export Workshop</a>
+   <nav aria-label="Workshop">
+     <a href="#audience">Who can attend</a>
+     <a href="#curriculum">Curriculum</a>
+     <a href="#trainer">Trainer</a>
+     <a className="faq-button" href="#faq">FAQ</a>
+   </nav>
    <button className="reserve" onClick={book}>Reserve a Seat <ArrowUpRight size={19}/></button>
  </div></header>
  <main className="wrap hero">
    <div className="intro">
-     <div className="eyebrow"><i/> Live Agri Export Workshop</div>
+     <div className="eyebrow"><i/> Live Workshop <span/> 27 December 2026</div>
      <h1>Don’t Follow the<br/>Export Crowd.<br/><em>Follow the Profit.</em></h1>
-     <h2>Learn How to Find 50+ Verified International <em>Agri Product Buyers</em> in 30 Days.</h2>
+     <h2>{session.targetEvidence?<>Learn How to Find 50+ Verified International <em>Agri Product Buyers</em> in 30 Days.</>:<>Learn How to Find and Verify International <em>Agri Product Buyers</em> with a 30-Day Plan.</>}</h2>
      <p>Discover the practical strategies to select profitable agri products, identify the right markets, protect your margins and build repeat export orders.</p>
+     <a className="byline" href="#trainer"><img src="/founder-120.webp" alt="" width="52" height="52"/><span><strong>Dr. A. S. Ramanan</strong>Founder &amp; CEO · Ezewag Overseas Private Limited</span></a>
    </div>
    <aside className="offer">
-     <h2>Session Details <Ticket size={27} strokeWidth={1.6}/></h2>
-     <ul>{details.map(([Icon,title])=><li key={title}><Icon size={21} strokeWidth={1.8}/>{Icon===CalendarDays?<WorkshopDate seconds={seconds} title={title} book={book}/>:title}</li>)}</ul>
-     <div className="price"><s>₹1,999</s><strong>₹299</strong><span>85% OFF</span></div>
-     <button className="cta" onClick={book}>Book My Seat <ArrowRight size={22}/></button>
+     <h2>Session Details</h2>
+     <Details/>
+     <Price/>
+     <button className="cta" onClick={book}>Book My Seat — ₹299 <ArrowRight size={21}/></button>
+     <small>Learn the process. Buyers and orders aren’t guaranteed.</small>
    </aside>
  </main>
  <div className="reach"><TradeStats/></div>
  </div>
- <section className="wrap audience" aria-labelledby="audience-title">
+ <section id="audience" className="wrap audience" aria-labelledby="audience-title">
    <h2 id="audience-title">Is This Agri-Export Workshop for You?</h2>
    <dl>
      <div><dt>Farmers &amp; FPOs</dt><dd>Sell directly to international buyers.</dd></div>
@@ -154,7 +110,7 @@ export function App(){
    </dl>
    <div className="first-step-action">
      <strong>Knowing what buyers expect is the first step towards becoming their preferred supplier.</strong>
-     <button className="cta" onClick={book}>Book Your Seat — <s>₹1,999</s> ₹299</button>
+     <button className="cta" onClick={book}>Book Your Seat — ₹299</button>
    </div>
  </section>
  <section className="why" aria-labelledby="why-title">
@@ -178,41 +134,45 @@ export function App(){
          <p>Calculate your real profit after sourcing, testing, packaging and shipping costs.</p>
        </li>
        </ol>
-     <button className="cta" onClick={book}>Book Your Seat — <s>₹1,999</s> ₹299</button>
+     <button className="cta" onClick={book}>Book Your Seat — ₹299</button>
    </div>
  </section>
- <section className="curriculum" aria-labelledby="curriculum-title">
+ <section id="curriculum" className="curriculum" aria-labelledby="curriculum-title">
    <div className="wrap">
-     <h2 id="curriculum-title">Strategic Blueprint for Identifying Global Demand to Securing <em>Profitable Export Orders</em></h2>
+     <h2 id="curriculum-title">From Finding the Right Market to Closing <em>Profitable Export Deals.</em></h2>
      <ol>
        <li><h3>Global Demand &amp; Market Selection</h3><p>Identify high-demand agri products and select the right international markets.</p></li>
-       <li><h3>Buyer Discovery &amp; Verification</h3><p>Learn how to find, filter and approach genuine international buyers.</p></li>
+       <li><h3>Buyer Discovery &amp; Verification</h3><p>Build a 30-day plan to shortlist importers, verify their credentials and schedule outreach and follow-ups.</p></li>
        <li><h3>Export Pricing &amp; Profitability</h3><p>Calculate export costs, quote competitively and protect your profit margins.</p></li>
        <li><h3>Documentation, Compliance &amp; Lab Testing</h3><p>Understand country-specific requirements, quality standards and how to minimise shipment rejection risks.</p></li>
        <li><h3>Shipment, Payment &amp; Repeat Orders</h3><p>Understand shipment execution, secure payments and build long-term buyer relationships.</p></li>
      </ol>
-     <button className="cta" onClick={book}>Book Your Seat — <s>₹1,999</s> ₹299</button>
+     <button className="cta" onClick={book}>Book Your Seat — ₹299</button>
    </div>
  </section>
- <section className="wrap speaker" aria-labelledby="speaker-title">
+ <TakeHome/>
+ <section id="trainer" className="wrap speaker" aria-labelledby="speaker-title">
    <div className="speaker-bio">
-     <h2 id="speaker-title">Learn from Someone Who Understands Global Trade Beyond Theory.</h2>
-     <img className="founder" src="/founder.png" alt="Dr. A. S. Ramanan" loading="lazy" width="900" height="900"/>
+     <h2 id="speaker-title">Learn From Experience, Not Just Export Theory.</h2>
+     <img className="founder" src="/founder-540.webp" srcSet="/founder-540.webp 540w, /founder-900.webp 900w" sizes="(max-width:600px) 88vw, 420px" alt="Dr. A. S. Ramanan" loading="lazy" width="900" height="900"/>
      <div className="identity">
        <h3>Dr. A. S. Ramanan</h3>
        <p>Founder &amp; CEO — Ezewag Overseas Private Limited</p>
      </div>
-     <p>Bringing real-world trade experience, international buyer insights and practical export strategies to Indian businesses.</p>
+     <p>Bringing real-world trade experience, international buyer insights and practical export execution strategies to Indian businesses.</p>
    </div>
    <TradeStats/>
+   <Gallery/>
    <div className="speaker-footer">
      <p><strong>Ezewag Overseas Private Limited</strong>India’s Gateway to Global Trade.</p>
-     <button className="cta" onClick={book}>Book Your Seat — <s>₹1,999</s> ₹299</button>
+     <button className="cta" onClick={book}>Book Your Seat — ₹299</button>
    </div>
  </section>
+ <Stories/>
  <FAQ/>
- <ClosingSection seconds={seconds} book={book}/>
- <Registration dialog={dialog}/>
+ <ClosingSection book={book}/>
+ <Sticky book={book} open={open}/>
+ <Registration dialog={dialog} open={open} onClose={()=>setOpen(false)}/>
  </>
 }
 if(typeof document!=='undefined')createRoot(document.getElementById('root')).render(<App/>)
