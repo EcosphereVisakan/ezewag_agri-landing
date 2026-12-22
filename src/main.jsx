@@ -27,6 +27,9 @@ function ClosingSection({book}){
  <RegistrationCTA onClick={book}>Book My Seat — ₹299 <ArrowRight/></RegistrationCTA>
  </div></div></section>
 }
+function CustomerTrust({className=''}){
+ return <p className={'customer-trust '+className}><Users aria-hidden="true" size={20}/><span>Trusted by <b>500+ Customers</b> and Counting</span></p>
+}
 function TradeStats(){
  return <ul className="wrap">
    <li><strong>16+</strong> Years of Business &amp; Trade Experience</li>
@@ -82,7 +85,7 @@ export function App(){
  </main>
  <div className="reach">
    <TradeStats/>
-   <p className="wrap customer-trust"><Users aria-hidden="true" size={20}/><span>Trusted by <b>500+ Customers</b> and Counting</span></p>
+   <CustomerTrust className="wrap"/>
  </div>
  </div>
  <section id="audience" className="wrap audience" aria-labelledby="audience-title">
@@ -176,6 +179,7 @@ export function App(){
      <p>Bringing real-world trade experience, international buyer insights and practical export execution strategies to Indian businesses.</p>
    </div>
    <TradeStats/>
+   <CustomerTrust className="speaker-trust"/>
    <Gallery/>
    <div className="speaker-footer">
      <p><strong>Ezewag Overseas Private Limited</strong>India’s Gateway to Global Trade.</p>
