@@ -7,6 +7,7 @@ import {session,time,resources,end} from './workshop'
 import {Price,Timer,TakeHome,Gallery,Stories,FAQ} from './Sections'
 import {Registration,Sticky} from './Registration'
 import {Consent,track} from './tracking'
+import {MarketBenefit,DocsBenefit,RoadmapBenefit} from './Benefits'
 
 const details=[[CalendarDays,'27 December 2026'],[Clock3,time+' · 2 Hours Live'],[Languages,'Tamil & English'],[VideoOff,'No Recordings']]
 if(session.platform)details.splice(2,0,[Globe2,session.platform])
@@ -76,10 +77,10 @@ export function App(){
  <section id="audience" className="wrap audience" aria-labelledby="audience-title">
    <h2 id="audience-title">Is This Agri-Export Workshop for You?</h2>
    <dl>
-     <div><dt>Farmers &amp; FPOs</dt><dd>Sell directly to international buyers.</dd></div>
+     <div><dt>Farmers &amp; FPOs</dt><dd>Reach international buyers directly and negotiate better prices for your harvest.</dd></div>
      <div><dt>Traders &amp; Wholesalers</dt><dd>Reach new markets and improve margins.</dd></div>
-     <div><dt>Agri Product Manufacturers &amp; Food Processors</dt><dd>Take value-added products abroad.</dd></div>
-     <div><dt>Aspiring Exporters &amp; Entrepreneurs</dt><dd>Start a profitable agri-export business.</dd></div>
+     <div><dt>Agri Product Manufacturers &amp; Food Processors</dt><dd>Expand into global markets and turn your value-added products into repeat export orders.</dd></div>
+     <div><dt>Aspiring Exporters &amp; Entrepreneurs</dt><dd>Learn to source locally and sell globally without owning a farm or factory.</dd></div>
      <div><dt>Existing Exporters</dt><dd>Find reliable buyers and secure profitable repeat orders.</dd></div>
    </dl>
  </section>
@@ -97,6 +98,7 @@ export function App(){
      <p>This masterclass teaches you how to identify those opportunities.</p>
    </div>
  </section>
+ <MarketBenefit/>
  <section className="wrap first-step" aria-labelledby="first-step-title">
    <div>
      <h2 id="first-step-title">Having an Agri Product Is Not Enough to Win Export Orders.</h2>
@@ -150,6 +152,7 @@ export function App(){
      <button className="cta" onClick={book}>Book Your Seat — ₹299</button>
    </div>
  </section>
+ <DocsBenefit/>
  <TakeHome/>
  <section id="trainer" className="wrap speaker" aria-labelledby="speaker-title">
    <div className="speaker-bio">
@@ -169,6 +172,7 @@ export function App(){
    </div>
  </section>
  <Stories/>
+ <RoadmapBenefit book={book}/>
  <FAQ/>
  <ClosingSection book={book}/>
  <Sticky book={book} open={open}/>

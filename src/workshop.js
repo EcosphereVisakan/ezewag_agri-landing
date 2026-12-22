@@ -3,6 +3,8 @@ export const session={
  start:'',deadline:'',platform:'',
  policies:{Privacy:'',Terms:'','Refund policy':''},
  targetEvidence:'',priceEvidence:'',
+ // Link to the basis for the ₹25,000 roadmap value. Banner 03 shows the figure only when set.
+ roadmapValueEvidence:'',
  photos:[],cases:[],downloads:[]
 }
 export const end=Date.parse(session.deadline)
