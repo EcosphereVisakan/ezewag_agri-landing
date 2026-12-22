@@ -78,7 +78,6 @@ export function App(){
      <Details/>
      <Price/>
      <RegistrationCTA onClick={book}>Book My Seat — ₹299 <ArrowRight size={21}/></RegistrationCTA>
-     <small>Learn the process. Buyers and orders aren’t guaranteed.</small>
    </aside>
  </main>
  <div className="reach">
