@@ -1,18 +1,68 @@
 import RegistrationCTA from './RegistrationCTA'
 import React,{useEffect,useState,useRef} from 'react'
-import {X} from 'lucide-react'
+import {X,Timer} from 'lucide-react'
 import {session,end,time} from './workshop'
 import {Price} from './Sections'
 import {track,attribution} from './tracking'
 
+const promotionKey='agri-2026-12-27-early-bird'
+const cycleMs=14*60*1000
+
+function useEarlyBird(visible){
+ const [seconds,setSeconds]=useState(0)
+ useEffect(()=>{
+  if(!visible)return
+  const now=Date.now()
+  let until
+  try{
+   const saved=localStorage.getItem(promotionKey)
+   until=saved===null?now+cycleMs:Number(saved)
+   if(saved===null)localStorage.setItem(promotionKey,String(until))
+  }catch{return}
+  if(!Number.isFinite(until))return
+  const deadline=Math.min(end||Infinity,Date.parse(session.start)||Infinity,Date.parse('2026-12-28T00:00:00+05:30'))
+  let timeout
+  function tick(){
+   const now=Date.now()
+   // Keep the original cycle boundary across reloads and background tabs.
+   const elapsed=Math.max(0,now-(until-cycleMs))
+   const remaining=Math.min(cycleMs-elapsed%cycleMs,deadline-now)
+   setSeconds(Math.max(0,Math.ceil(remaining/1000)))
+   if(remaining>0)timeout=setTimeout(tick,remaining%1000||1000)
+  }
+  tick()
+  return ()=>clearTimeout(timeout)
+ },[visible])
+ return seconds
+}
+
 export function Sticky({open,book}){
  const [past,set]=useState(false)
+ const [mobile,setMobile]=useState(false)
+ useEffect(()=>{
+  const media=window.matchMedia('(max-width:849px)')
+  const update=()=>setMobile(media.matches)
+  update()
+  media.addEventListener('change',update)
+  return ()=>media.removeEventListener('change',update)
+ },[])
  useEffect(()=>{
   const observer=new IntersectionObserver(([e])=>set(e.boundingClientRect.bottom<=0),{rootMargin:'0px 0px 10000px 0px'})
   observer.observe(document.querySelector('.offer .cta'))
   return ()=>observer.disconnect()
  },[])
- return past&&!open?<footer><Price/><RegistrationCTA onClick={book}>Book My Seat</RegistrationCTA></footer>:null
+ const visible=mobile&&past&&!open
+ const seconds=useEarlyBird(visible)
+ if(!visible)return null
+ const clock=[Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':')
+ return <footer>
+   {seconds>0?<div className="early-bird">
+     <span>Early Bird Offer</span>
+     <strong role="timer" aria-label="Repeating 14-minute reminder"><Timer size={18} aria-hidden="true"/>{clock}</strong>
+     <small>Repeats every 14 min</small>
+   </div>:<Price/>}
+   <RegistrationCTA onClick={book}>Book My Seat{seconds>0?' — ₹299':''}</RegistrationCTA>
+ </footer>
 }
 async function api(path,data){
  const r=await fetch('/api/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)}:{cache:'no-store'})
@@ -67,7 +117,7 @@ export function Registration({dialog,open,onClose}){
    let done=false
    const rz=new window.Razorpay({
     key:result.key,order_id:result.order,amount:29900,currency:'INR',name:'Ezewag',description:'Agri Export Workshop',
-    prefill:{name:data.name,email:data.email,contact:data.phone},theme:{color:'#013230'},
+    prefill:{name:data.name,email:data.email,contact:data.phone},theme:{color:'#205250'},
     retry:{enabled:false},
     modal:{ondismiss(){if(done)return;restore();set('');fail('Checkout closed. You can try again.');track('PaymentFailed',{reason:'dismissed'})}},
     handler(response){done=true;proof.current={...response,token:result.token};restore();verify()}

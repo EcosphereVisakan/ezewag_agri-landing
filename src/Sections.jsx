@@ -20,10 +20,10 @@ export function Timer(){
 }
 export function TakeHome(){
  if(!resources.length)return null
- return <section className="wrap extras"><h2>Two Hours of Learning. A 30-Day Plan to Put It Into Action.</h2>
+ return <div className="wrap extras"><h2>Two Hours of Learning. A 30-Day Plan to Put It Into Action.</h2>
  <p>Practical resources to help you take your next steps towards international markets.</p>
  <ul>{resources.map(r=><li key={r.name}><img src={r.preview} loading="lazy" width="96" height="124" alt=""/><div>{r.name.includes('Calculator')?<FileSpreadsheet/>:<FileText/>}<h3>{r.name}</h3><p>{r.description}</p></div></li>)}</ul>
- <strong>Included with Your ₹299 Workshop Registration.</strong></section>
+ <strong>Included with Your ₹299 Workshop Registration.</strong></div>
 }
 function Slides({children,title}){
  const rail=useRef(null)
@@ -42,13 +42,13 @@ export function Gallery(){
 }
 export function Stories(){
  const stories=session.cases.filter(s=>s.approved&&['consulting','workshop'].includes(s.type)&&['name','product','country','challenge','support','outcome'].every(k=>s[k])).slice(0,3)
- return stories.length?<section className="wrap extras"><h2>Real Businesses. Real Export Experiences.</h2>
+ return stories.length?<div className="wrap extras"><h2>Real Businesses. Real Export Experiences.</h2>
  <Slides title="Verified experiences">{stories.map(s=><article key={s.name}>
  <strong>{s.type==='consulting'?'Consulting client':'Workshop participant'}</strong>
  <h3>{s.name} · {s.product} · {s.country}</h3>
  <p><b>Challenge</b> — {s.challenge}</p><p><b>Ezewag support</b> — {s.support}</p><p><b>Outcome</b> — {s.outcome}</p>
  {s.video&&s.captions&&<video controls preload="none" src={s.video}><track default kind="captions" src={s.captions}/></video>}
- </article>)}</Slides></section>:null
+ </article>)}</Slides></div>:null
 }
 export function FAQ(){
  const questions=[
@@ -61,7 +61,7 @@ export function FAQ(){
  ['What does the 30-day buyer discovery plan cover?','Choose a market, shortlist importers and check their fit. Schedule outreach and follow-ups over 30 days.'],
  ['Will I learn how to calculate export profit margins?','Yes. You’ll learn to account for sourcing, testing, packing and freight before quoting a price.'],
  ['Can I ask about my specific agricultural product?','Keep your product in mind as you work through market and pricing decisions. Individual product reviews are not guaranteed.'],
- ['What resources will I receive after the workshop?',resources.length?'Your confirmation email includes '+resources.map(r=>r.name).join(', ')+'.':'You’ll learn to build your own buyer search plan. No separate downloads are currently listed.'],
+ ['What resources will I receive after the workshop?',resources.length?'Your confirmation email includes '+resources.map(r=>r.name).join(', ')+'.':'Your registration includes the Top Importing Countries List with Trade Values, the Export Documentation & Compliance Blueprint and the Export Action Roadmap.'],
  ['How will I receive the joining link?','After payment is verified, we’ll email your joining link. A registration request alone does not confirm a seat.'],
  ['Which languages will the workshop use?','The live workshop is in Tamil and English.'],
  ['Will I receive a recording?','No. Please attend the live session.']]
