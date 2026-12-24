@@ -1,7 +1,7 @@
 import RegistrationCTA from './RegistrationCTA'
 import React, {useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {CalendarDays,Clock3,Languages,VideoOff,ArrowUpRight,ArrowRight,Sprout,Globe2,Calculator,ShieldCheck,Users,CircleCheck,CircleX,Ship,MapPin,UserCheck,BadgeIndianRupee,ClipboardCheck,Video,FileCheck2,SearchCheck,Handshake} from 'lucide-react'
+import {CalendarDays,Clock3,Languages,VideoOff,ArrowUpRight,ArrowRight,Sprout,Globe2,Calculator,ShieldCheck,Check,X,CircleCheck,CircleX,Ship,MapPin,UserCheck,BadgeIndianRupee,ClipboardCheck,Video,FileCheck2,SearchCheck,Handshake} from 'lucide-react'
 import '@fontsource-variable/manrope/index.css'
 import './style.css'
 import {session,time,resources,end} from './workshop'
@@ -27,7 +27,7 @@ function ClosingSection({book}){
  return <section id="registration" className="closing" aria-labelledby="closing-title">
  <div className="wrap">
  <div className="closing-intro">
- <h2 id="closing-title">Start Your <em>30-Day Search</em> for International Buyers.</h2>
+ <h2 id="closing-title">Start Your <em>30-Day Search</em> for <em>International Buyers.</em></h2>
  <p>Learn how to identify genuine buyers, price competitively and protect your export margins.</p>
  {!!resources.length&&<p>Included · {resources.map(r=>r.name).join(' · ')}</p>}
  <Guarantee/>
@@ -50,9 +50,9 @@ function ExportChallenges(){
          <li id="export-reality"><ClipboardCheck aria-hidden="true"/><div><h3>Export Reality</h3>
            <p>A good product alone won’t win orders. Buyers need consistent quality, reliable supply and on-time delivery.</p></div></li>
          <li><UserCheck aria-hidden="true"/><div><h3>Common Challenges</h3>
-           <p>How do you verify a buyer, meet the destination’s compliance rules and quote a competitive price that still leaves a profit?</p></div></li>
-         <li><BadgeIndianRupee aria-hidden="true"/><div><h3>Financial Risks</h3>
-           <p>Before sending samples, confirm the buyer’s requirements and payment terms. Before quoting, include testing, packaging and freight costs.</p></div></li>
+           <p>How do you <em>verify a buyer</em>, meet the destination’s compliance rules and quote a competitive price that still <em>leaves a profit</em>?</p></div></li>
+         <li><BadgeIndianRupee aria-hidden="true"/><div><h3><em>Financial Risks</em></h3>
+           <p>Before sending samples, confirm the buyer’s requirements and <em>payment terms</em>. Before quoting, include testing, packaging and freight costs.</p></div></li>
        </ul>
      </div>
    </div>
@@ -67,14 +67,12 @@ function Guarantee(){
    <strong>No questions asked.</strong>
  </div>
 }
-function CustomerTrust({className=''}){
- return <p className={'customer-trust '+className}><Users aria-hidden="true" size={20}/><span>Trusted by <b>500+ Customers</b> and Counting</span></p>
-}
 function TradeStats(){
- return <ul className="wrap">
+ return <ul className="wrap trade-stats">
    <li><strong>16+</strong> Years of Business &amp; Trade Experience</li>
    <li><strong>27+</strong> Countries with On-Ground Teams</li>
    <li><strong>52+</strong> Countries of Market &amp; Buyer Reach</li>
+   <li><strong>500+</strong> B2B Global Clients Served</li>
  </ul>
 }
 export function App(){
@@ -98,7 +96,7 @@ export function App(){
      <a href="#trainer">Trainer</a>
      <a className="faq-button" href="#faq">FAQ</a>
    </nav>
-   <RegistrationCTA className="reserve" onClick={book}>Reserve a Seat <ArrowUpRight size={19}/></RegistrationCTA>
+   <RegistrationCTA className="reserve" onClick={book}>Reserve a Seat <ArrowRight size={19}/></RegistrationCTA>
  </div></header>
  <main>
  <section id="overview" className="scene" aria-labelledby="hero-title">
@@ -106,11 +104,11 @@ export function App(){
    <div className="intro">
      <div className="eyebrow"><i/> Live Workshop <span/> 27 December 2026</div>
      <h1 id="hero-title">Don’t Follow the Export Crowd.<br/><em>Follow the Profit.</em></h1>
-     <h2>{session.targetEvidence?<>Learn How to Find 50+ Verified International <em>Agri Product Buyers</em> in 30 Days.</>:<>Learn How to Find and Verify International <em>Agri Product Buyers</em> with a 30-Day Plan.</>}</h2>
+     <h2>{session.targetEvidence?<>Learn How to Find 50+ Verified International Agri Product Buyers in 30 Days.</>:<>Learn How to <em>Find and Verify</em> International Agri Product Buyers with a <em>30-Day Plan</em>.</>}</h2>
      <p>Discover the practical strategies to select profitable agri products, identify the right markets, protect your margins and build repeat export orders.</p>
    </div>
    <a className="byline" href="#trainer">
-       <img src="/ramanan-540.webp" srcSet="/ramanan-200.webp 200w, /ramanan-540.webp 540w, /ramanan-900.webp 900w" sizes="(max-width:849px) 18vw, 470px" alt="" width="540" height="675"/>
+       <img src="/ramanan-navy-540.webp" srcSet="/ramanan-navy-200.webp 200w, /ramanan-navy-540.webp 540w, /ramanan-navy-900.webp 900w" sizes="(max-width:849px) 18vw, 470px" alt="" width="540" height="686"/>
        <span>
          <span className="mentor-label">Meet your mentor <ArrowUpRight size={16}/></span>
          <strong>Dr. A. S. Ramanan</strong>
@@ -128,7 +126,6 @@ export function App(){
  </div>
  <div className="reach">
    <TradeStats/>
-   <CustomerTrust className="wrap"/>
  </div>
  </section>
  <section id="audience" className="wrap audience" aria-labelledby="audience-title">
@@ -137,20 +134,20 @@ export function App(){
      <div className="fit-list">
        <h3><CircleCheck aria-hidden="true"/>This Masterclass Is for You If…</h3>
        <ul>
-         <li>You have an agri product but don’t know where to export it.</li>
-         <li>You want to find genuine international buyers.</li>
-         <li>You want to start exporting without owning a farm or factory.</li>
-         <li>You want to secure better prices and higher profit margins.</li>
-         <li>You want consistent orders and timely payments.</li>
-         <li>You’re already exporting but struggling to scale profitably.</li>
+         <li><Check size={17} aria-hidden="true"/><span>You have an agri product but don’t know where to export it.</span></li>
+         <li><Check size={17} aria-hidden="true"/><span>You want to find <em>genuine international buyers</em>.</span></li>
+         <li><Check size={17} aria-hidden="true"/><span>You want to start exporting without owning a farm or factory.</span></li>
+         <li><Check size={17} aria-hidden="true"/><span>You want to secure <em>better prices</em> and <em>higher profit margins</em>.</span></li>
+         <li><Check size={17} aria-hidden="true"/><span>You want <em>consistent orders</em> and <em>timely payments</em>.</span></li>
+         <li><Check size={17} aria-hidden="true"/><span>You’re already exporting but struggling to <em>scale profitably</em>.</span></li>
        </ul>
      </div>
      <div className="fit-list fit-exclusions">
        <h3><CircleX aria-hidden="true"/>This Masterclass Is NOT for You If…</h3>
        <ul>
-         <li>You only want ready-made buyer contacts.</li>
-         <li>You expect overnight profits or risk-free exports.</li>
-         <li>You’re looking for shortcuts to international success.</li>
+         <li><X size={17} aria-hidden="true"/><span>You only want ready-made buyer contacts.</span></li>
+         <li><X size={17} aria-hidden="true"/><span>You expect overnight profits or risk-free exports.</span></li>
+         <li><X size={17} aria-hidden="true"/><span>You’re looking for shortcuts to international success.</span></li>
        </ul>
      </div>
      <RegistrationCTA onClick={book}>Reserve My Seat — ₹299 <ArrowRight size={20}/></RegistrationCTA>
@@ -160,7 +157,7 @@ export function App(){
  <section id="curriculum" className="curriculum" aria-labelledby="curriculum-title">
    <div className="wrap">
      <p className="curriculum-subtitle">What You'll Learn for Just <em>₹299</em></p>
-     <h2 id="curriculum-title">7 Steps to Export Agri Products Profitably in 2027</h2>
+     <h2 id="curriculum-title"><em>7 Steps</em> to Export Agri Products <em>Profitably in 2027</em></h2>
      <ol>
        <li><Sprout aria-hidden="true"/><h3>Agri Product Export Potential</h3><p>Evaluate global demand, competition and profitability for the agri products you grow, source or sell.</p></li>
        <li><Globe2 aria-hidden="true"/><h3>Profitable Market Selection</h3><p>Identify countries offering better prices, stronger demand and lower competition.</p></li>
@@ -170,12 +167,12 @@ export function App(){
        <li><SearchCheck aria-hidden="true"/><h3>International Buyer Development</h3><p>Find, verify and approach genuine international buyers and build repeat business.</p></li>
        <li><Ship aria-hidden="true"/><h3>Shipment &amp; Payment Security</h3><p>Understand export documentation, customs, logistics and payment terms to minimise financial risks.</p></li>
      </ol>
-     <RegistrationCTA onClick={book}>Book Your Seat — ₹299</RegistrationCTA>
+     <RegistrationCTA onClick={book}>Book Your Seat — ₹299 <ArrowRight size={20}/></RegistrationCTA>
    </div>
  </section>
  <section id="takeaways" className="takeaways" aria-labelledby="takeaways-title">
    <div className="wrap">
-     <h2 id="takeaways-title">What You'll Take Away &amp; Your First 3 Actions</h2>
+     <h2 id="takeaways-title">What You'll Take Away &amp; <em>Your First 3 Actions</em></h2>
      <div className="outcome-grid">
      <ul>
        {[
@@ -185,8 +182,8 @@ export function App(){
          'A practical export pricing approach.',
          'A clearer understanding of compliance requirements.',
          'A strategy for reducing shipment and payment risks.',
-         'A step-by-step export action roadmap.'
-       ].map(item=><li key={item}><CircleCheck size={19} aria-hidden="true"/>{item}</li>)}
+         <>A step-by-step <em>export action roadmap</em>.</>
+       ].map((item,index)=><li key={index}><CircleCheck size={19} aria-hidden="true"/><span>{item}</span></li>)}
      </ul>
      <ol id="first-actions">
        <li>
@@ -212,7 +209,7 @@ export function App(){
  <section id="trainer" className="wrap speaker" aria-labelledby="speaker-title">
    <div className="speaker-bio">
      <h2 id="speaker-title">Learn From Experience, Not Just Export Theory.</h2>
-     <img className="founder" src="/ramanan-540.webp" srcSet="/ramanan-540.webp 540w, /ramanan-900.webp 900w" sizes="(max-width:600px) 88vw, 420px" alt="Dr. A. S. Ramanan" loading="lazy" width="900" height="1125"/>
+     <img className="founder" src="/ramanan-navy-540.webp" srcSet="/ramanan-navy-540.webp 540w, /ramanan-navy-900.webp 900w" sizes="(max-width:600px) 88vw, 420px" alt="Dr. A. S. Ramanan" loading="lazy" width="900" height="1143"/>
      <div className="identity">
        <h3>Dr. A. S. Ramanan</h3>
        <p>Founder &amp; CEO — Ezewag Overseas Private Limited</p>
@@ -220,11 +217,10 @@ export function App(){
      <p>Bringing real-world trade experience, international buyer insights and practical export execution strategies to Indian businesses.</p>
    </div>
    <TradeStats/>
-   <CustomerTrust className="speaker-trust"/>
    <Gallery/>
    <div className="speaker-footer">
      <p><strong>Ezewag Overseas Private Limited</strong>India’s Gateway to Global Trade.</p>
-     <RegistrationCTA onClick={book}>Book Your Seat — ₹299</RegistrationCTA>
+     <RegistrationCTA onClick={book}>Book Your Seat — ₹299 <ArrowRight size={20}/></RegistrationCTA>
    </div>
    <Stories/>
  </section>

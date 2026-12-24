@@ -11,12 +11,12 @@ const bonuses=[
 export default function WorkshopBonuses({book,children}){
  return <section id="bonuses" className="bonuses" aria-labelledby="bonus-title">
   <div className="wrap">
-   <h2 id="bonus-title">Register Now &amp; Get<br/>3 Workshop Bonuses</h2>
+   <h2 id="bonus-title">Register Now &amp; Get<br/><em>3 Workshop Bonuses</em></h2>
    <ol>
     {bonuses.map(([name,description],index)=>
      <li key={name}>
       <Gift size={22} strokeWidth={1.6} aria-hidden="true"/>
-      <div><h3>Bonus {index+1} · {name}</h3><p>{description}</p></div>
+      <div><h3>Bonus {index+1} · <strong>{name}</strong></h3><p>{description}</p></div>
      </li>
     )}
    </ol>
