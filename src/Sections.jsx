@@ -1,5 +1,5 @@
 import React,{useRef,useState,useEffect} from 'react'
-import {ArrowLeft,ArrowRight,FileText,FileSpreadsheet} from 'lucide-react'
+import {ArrowLeft,ArrowRight,FileText,FileSpreadsheet,ChevronDown,ChevronUp} from 'lucide-react'
 import {session,resources,end} from './workshop'
 
 export function Price(){
@@ -50,7 +50,9 @@ export function Stories(){
  {s.video&&s.captions&&<video controls preload="none" src={s.video}><track default kind="captions" src={s.captions}/></video>}
  </article>)}</Slides></div>:null
 }
+const shownQuestions=2
 export function FAQ(){
+ const [more,setMore]=useState(false)
  const questions=[
  ['Is this a training program or a sales pitch?','This is a dedicated two-hour practical agri-export training program. No upselling, no hidden charges and no pressure to purchase additional courses or services. Your ₹299 covers the entire live training session.'],
  ['Do I need prior export experience?','No. Beginners and existing exporters can both follow the session.'],
@@ -67,6 +69,13 @@ export function FAQ(){
  ['Will I receive a recording?','No. Please attend the live session.']]
  return <section id="faq" className="faqs" aria-labelledby="faq-title" tabIndex={-1}><div className="wrap">
  <h2 id="faq-title">Frequently Asked Questions</h2>
- {questions.map(([q,a])=><details name="faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}
+ {questions.slice(0,shownQuestions).map(([q,a])=><details name="faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}
+ {/* The rest stay in the HTML, so search engines and AI tools can still read them. */}
+ <div id="faq-more" hidden={!more}>
+  {questions.slice(shownQuestions).map(([q,a])=><details name="faq" key={q}><summary>{q}</summary><p>{a}</p></details>)}
+ </div>
+ <button type="button" className="faq-toggle" aria-expanded={more} aria-controls="faq-more" onClick={()=>setMore(m=>!m)}>
+  {more?'Show fewer questions':`Show ${questions.length-shownQuestions} more questions`}{more?<ChevronUp size={18} aria-hidden="true"/>:<ChevronDown size={18} aria-hidden="true"/>}
+ </button>
  </div></section>
 }
