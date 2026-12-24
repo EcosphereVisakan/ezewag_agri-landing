@@ -12,7 +12,7 @@ import WorkshopBonuses from './Benefits'
 
 const details=[
  [CalendarDays,'Date','27 December 2026'],
- [Clock3,'Duration','2 Hours Live'],
+ [Clock3,'Duration','3 Hours Live'],
  [Languages,'Languages','Tamil & English'],
  [VideoOff,'Access','No Recordings']
 ]
@@ -62,7 +62,7 @@ function ExportChallenges(){
 function Guarantee(){
  return <div className="guarantee">
    <h3><ShieldCheck size={28} aria-hidden="true"/>100% Money-Back Guarantee</h3>
-   <p>If you’re not satisfied with our 2-hour live masterclass, we’ll refund your entire ₹299. You can keep all the bonuses.</p>
+   <p>If you’re not satisfied with our 3-hour live masterclass, we’ll refund your entire ₹299. You can keep all the bonuses.</p>
    <p>Simply send your payment receipt to the WhatsApp group admin or {session.refundEmail?<a href={'mailto:'+session.refundEmail}>email it to us</a>:'email it to us'}.</p>
    <strong>No questions asked.</strong>
  </div>
@@ -72,7 +72,7 @@ function TradeStats(){
    <li><strong>16+</strong> Years of Business &amp; Trade Experience</li>
    <li><strong>27+</strong> Countries with On-Ground Teams</li>
    <li><strong>52+</strong> Countries of Market &amp; Buyer Reach</li>
-   <li><strong>500+</strong> B2B Global Clients Served</li>
+   <li><strong>500+</strong> B2B Global Clients Served through Indian MSMEs and Traders</li>
  </ul>
 }
 export function App(){
@@ -104,7 +104,7 @@ export function App(){
    <div className="intro">
      <div className="eyebrow"><i/> Live Workshop <span/> 27 December 2026</div>
      <h1 id="hero-title">Don’t Follow the Export Crowd.<br/><em>Follow the Profit.</em></h1>
-     <h2>{session.targetEvidence?<>Learn How to Find 50+ Verified International Agri Product Buyers in 30 Days.</>:<>Learn How to <em>Find and Verify</em> International Agri Product Buyers with a <em>30-Day Plan</em>.</>}</h2>
+     <h2>{session.targetEvidence?<>Learn How to Find 50+ Verified International <em>Agri Product</em> Buyers in 30 Days.</>:<>Learn How to <em>Find and Verify</em> International <em>Agri Product</em> Buyers with a <em>30-Day Plan</em>.</>}</h2>
      <p>Discover the practical strategies to select profitable agri products, identify the right markets, protect your margins and build repeat export orders.</p>
    </div>
    <a className="byline" href="#trainer">
@@ -114,7 +114,6 @@ export function App(){
          <strong>Dr. A. S. Ramanan</strong>
          <span>International Trade Strategist &amp; Export Mentor</span>
          <span>16+ Years of Business &amp; Trade Experience</span>
-         <span>Founder &amp; CEO — Ezewag Overseas Private Limited</span>
        </span>
    </a>
    <aside className="offer" aria-label="Workshop booking">
@@ -127,6 +126,41 @@ export function App(){
  <div className="reach">
    <TradeStats/>
  </div>
+ </section>
+ <section id="takeaways" className="takeaways" aria-labelledby="takeaways-title">
+   <div className="wrap">
+     <h2 id="takeaways-title">What You'll Take Away &amp; <em>Your First 3 Actions</em></h2>
+     <div className="outcome-grid">
+     <ul>
+       {[
+         <>A practical way to assess the <em>export potential of agri products</em>.</>,
+         <>A method to identify <em>profitable export markets</em>.</>,
+         <>A framework for <em>finding and verifying buyers</em>.</>,
+         <>A practical <em>export pricing</em> approach.</>,
+         <>A clearer understanding of <em>compliance requirements</em>.</>,
+         <>A strategy for reducing <em>shipment and payment risks</em>.</>,
+         <>A step-by-step <em>export action roadmap</em>.</>
+       ].map((item,index)=><li key={index}><CircleCheck size={19} aria-hidden="true"/><span>{item}</span></li>)}
+     </ul>
+     <ol id="first-actions">
+       <li>
+         <span className="decision" aria-hidden="true"><Sprout/></span>
+         <h3>Shortlist Your Export Product</h3>
+         <p>Identify a product based on demand, supply and profitability.</p>
+       </li>
+       <li>
+         <span className="decision" aria-hidden="true"><MapPin/></span>
+         <h3>Identify Your Target Market</h3>
+         <p>Compare countries based on trade value, competition and margins.</p>
+       </li>
+       <li>
+         <span className="decision" aria-hidden="true"><Handshake/></span>
+         <h3>Approach Your First International Buyer</h3>
+         <p>Prepare your commercial offer and initiate buyer conversations.</p>
+       </li>
+     </ol>
+     </div>
+   </div>
  </section>
  <section id="audience" className="wrap audience" aria-labelledby="audience-title">
    <h2 id="audience-title">Is This Masterclass <em>Right for You?</em></h2>
@@ -168,41 +202,6 @@ export function App(){
        <li><Ship aria-hidden="true"/><h3>Shipment &amp; Payment Security</h3><p>Understand export documentation, customs, logistics and payment terms to minimise financial risks.</p></li>
      </ol>
      <RegistrationCTA onClick={book}>Book Your Seat — ₹299 <ArrowRight size={20}/></RegistrationCTA>
-   </div>
- </section>
- <section id="takeaways" className="takeaways" aria-labelledby="takeaways-title">
-   <div className="wrap">
-     <h2 id="takeaways-title">What You'll Take Away &amp; <em>Your First 3 Actions</em></h2>
-     <div className="outcome-grid">
-     <ul>
-       {[
-         'A practical way to assess the export potential of agri products.',
-         'A method to identify profitable export markets.',
-         'A framework for finding and verifying buyers.',
-         'A practical export pricing approach.',
-         'A clearer understanding of compliance requirements.',
-         'A strategy for reducing shipment and payment risks.',
-         <>A step-by-step <em>export action roadmap</em>.</>
-       ].map((item,index)=><li key={index}><CircleCheck size={19} aria-hidden="true"/><span>{item}</span></li>)}
-     </ul>
-     <ol id="first-actions">
-       <li>
-         <span className="decision" aria-hidden="true"><Sprout/></span>
-         <h3>Shortlist Your Export Product</h3>
-         <p>Identify a product based on demand, supply and profitability.</p>
-       </li>
-       <li>
-         <span className="decision" aria-hidden="true"><MapPin/></span>
-         <h3>Identify Your Target Market</h3>
-         <p>Compare countries based on trade value, competition and margins.</p>
-       </li>
-       <li>
-         <span className="decision" aria-hidden="true"><Handshake/></span>
-         <h3>Approach Your First International Buyer</h3>
-         <p>Prepare your commercial offer and initiate buyer conversations.</p>
-       </li>
-     </ol>
-     </div>
    </div>
  </section>
  <WorkshopBonuses book={book}><TakeHome/></WorkshopBonuses>

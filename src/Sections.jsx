@@ -20,7 +20,7 @@ export function Timer(){
 }
 export function TakeHome(){
  if(!resources.length)return null
- return <div className="wrap extras"><h2>Two Hours of Learning. A 30-Day Plan to Put It Into Action.</h2>
+ return <div className="wrap extras"><h2>Three Hours of Learning. A 30-Day Plan to Put It Into Action.</h2>
  <p>Practical resources to help you take your next steps towards international markets.</p>
  <ul>{resources.map(r=><li key={r.name}><img src={r.preview} loading="lazy" width="96" height="124" alt=""/><div>{r.name.includes('Calculator')?<FileSpreadsheet/>:<FileText/>}<h3>{r.name}</h3><p>{r.description}</p></div></li>)}</ul>
  <strong>Included with Your ₹299 Workshop Registration.</strong></div>
@@ -54,7 +54,7 @@ const shownQuestions=2
 export function FAQ(){
  const [more,setMore]=useState(false)
  const questions=[
- ['Is this a training program or a sales pitch?','This is a dedicated two-hour practical agri-export training program. No upselling, no hidden charges and no pressure to purchase additional courses or services. Your ₹299 covers the entire live training session.'],
+ ['Is this a training program or a sales pitch?','This is a dedicated three-hour practical agri-export training program. No upselling, no hidden charges and no pressure to purchase additional courses or services. Your ₹299 covers the entire live training session.'],
  ['Do I need prior export experience?','No. Beginners and existing exporters can both follow the session.'],
  ['Do I need to own a farm or manufacturing unit?','No. You can source products from reliable suppliers.'],
  ['Can I start exporting without my own product?','Yes. Start by comparing demand across markets, then check whether suppliers can meet buyer specifications.'],
