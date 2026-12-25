@@ -126,18 +126,7 @@ td.best,th.best{background:#e9f4ea;color:#1a6645;font-weight:800}
 .text-link{color:#1d604a;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .resources{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .resources article{background:white;border:1px solid var(--line);border-radius:12px;padding:20px}
-.document{aspect-ratio:1.33;padding:22px;border-radius:9px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 10px 0 #0000000e;overflow:hidden}
-.doc1{background:#205250;color:#fff}
-.doc2{background:#e4cc99;color:#183630}
-.doc3{background:#cddfd1;color:#183630}
-.doc-brand{font-size:.72rem;font-weight:900;letter-spacing:.1em}
-.document h4{font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.1;font-weight:750}
-.document small{font-size:.62rem;font-weight:700;letter-spacing:.07em}
-.mock-lines{display:grid;gap:5px}
-.mock-lines i{height:5px;background:currentColor;opacity:.22;width:80%;border-radius:2px}
-.mock-lines i:nth-child(2){width:60%}
-.mock-lines i:nth-child(3){width:70%}
-.mock-lines i:nth-child(4){width:40%}
+.resource-cover{display:block;width:100%;height:auto;border-radius:9px}
 .resources h3{margin:17px 0 9px}
 .offer-strip{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#e2eae1;padding:22px 30px;border-radius:12px;margin-top:26px}
 .offer-strip div{display:flex;flex-direction:column}
@@ -250,10 +239,7 @@ dialog .close{position:absolute;right:14px;top:12px;border:0;background:none;col
 .mentor-grid img{object-position:50% 17%}
 .resources{grid-template-columns:1fr;gap:12px}
 .resources article{display:grid;grid-template-columns:40% 1fr;gap:10px 15px;padding:12px;align-items:start}
-.resources .document{grid-row:1/3;aspect-ratio:.85;padding:12px}
-.document h4{font-size:1rem}
-.document small{font-size:.5rem}
-.doc-brand{font-size:.55rem}
+.resource-cover{grid-row:1/3;align-self:center;aspect-ratio:1;object-fit:cover}
 .resources h3{font-size:1.1rem;margin:7px 0 0}
 .resources p{font-size:.88rem}
 .offer-strip{padding:18px;flex-direction:column;align-items:stretch;text-align:center}
@@ -277,5 +263,3 @@ body{padding-bottom:75px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}
 }
-
-@media(max-width:360px){.resources .document h4{font-size:.875rem;overflow-wrap:anywhere}}
