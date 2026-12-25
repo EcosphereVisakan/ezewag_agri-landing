@@ -5,3 +5,7 @@ dist/
 .env*
 !.env.example
 .audit/
+
+*.log
+/Agri Landing 1/*.png
+/Agri Landing Page 2/Ezewag_Agri_Export_Final_Design.html
